@@ -1,0 +1,96 @@
+ŁÓDZKIE 24: PIERWSZE APK PRZEZ GITHUB ACTIONS
+=============================================
+
+WAŻNE
+-----
+To jest PIERWSZA WERSJA DEMONSTRACYJNA. Pozwala sprawdzić wygląd i instalację
+aplikacji na telefonie. Nie pobiera jeszcze prawdziwych wiadomości, nie ma
+podłączonych źródeł i nie wysyła alertów. Nie traktuj jej jako działającego
+monitoringu zagrożeń.
+
+CO BĘDZIE POTRZEBNE
+-------------------
+1. Komputer z przeglądarką internetową.
+2. Konto GitHub (bezpłatne).
+3. Telefon z Androidem.
+
+CZĘŚĆ 1. ZAŁÓŻ REPOZYTORIUM
+---------------------------
+1. Wejdź na https://github.com/ i załóż konto albo zaloguj się.
+2. Potwierdź adres e-mail, jeśli GitHub o to poprosi.
+3. Po zalogowaniu kliknij znak + w prawym górnym rogu, a następnie
+   New repository.
+4. W polu Repository name wpisz: Lodzkie24
+5. Zaznacz Public (dla najłatwiejszego pierwszego uruchomienia).
+6. Zaznacz Add a README file.
+7. Kliknij Create repository.
+
+CZĘŚĆ 2. ROZPAKUJ I PRZEŚLIJ PLIKI
+---------------------------------
+1. Na komputerze znajdź pobrane archiwum Lodzkie24_GitHub_Starter.zip.
+2. Kliknij je prawym przyciskiem myszy i wybierz Wyodrębnij wszystko
+   albo Rozpakuj.
+3. Otwórz rozpakowany folder Lodzkie24_GitHub_Starter.
+4. Wejdź do repozytorium Lodzkie24 na GitHubie.
+5. Kliknij Add file, a następnie Upload files.
+6. Zaznacz wszystkie pliki i foldery WEWNĄTRZ rozpakowanego folderu
+   (nie samo archiwum ZIP) i przeciągnij je na stronę GitHuba.
+   Jeśli przeglądarka nie przyjmuje folderów, dodawaj pliki przez
+   przeciągnięcie ich partiami. Zachowaj strukturę folderów.
+7. Na dole strony kliknij Commit changes.
+8. Poczekaj, aż GitHub zakończy przesyłanie.
+
+CZĘŚĆ 3. URUCHOM BUDOWANIE APK
+------------------------------
+1. W repozytorium kliknij zakładkę Actions.
+2. Jeśli GitHub pokaże pytanie o włączenie Actions, zaakceptuj.
+3. Po przesłaniu plików powinien sam wystartować proces o nazwie
+   Zbuduj APK. Jeśli nie wystartuje:
+   a) wybierz po lewej stronie Zbuduj APK,
+   b) kliknij Run workflow,
+   c) ponownie kliknij zielony przycisk Run workflow.
+4. Poczekaj, aż zadanie zakończy się zielonym znakiem ✓.
+   Pierwsze budowanie może potrwać kilka minut.
+5. Kliknij zakończone uruchomienie workflow.
+6. Na dole strony znajdź sekcję Artifacts.
+7. Kliknij Lodzkie24-debug-apk. Pobierze się ZIP z APK.
+8. Rozpakuj pobrany ZIP. W środku znajdziesz app-debug.apk.
+
+CZĘŚĆ 4. ZAINSTALUJ NA TELEFONIE
+--------------------------------
+1. Prześlij app-debug.apk na telefon, np. przez kabel USB, Dysk Google
+   albo własną pocztę.
+2. Otwórz plik APK na telefonie.
+3. Android może poprosić o zezwolenie na instalowanie aplikacji z tej
+   konkretnej aplikacji (np. przeglądarki lub menedżera plików).
+4. Jeśli ufasz plikowi, zezwól tej aplikacji na instalowanie nieznanych
+   aplikacji i wróć do instalatora.
+5. Kliknij Zainstaluj.
+
+Jeśli Android ostrzeże, że aplikacja pochodzi spoza Sklepu Play, to
+normalne dla ręcznie instalowanego APK. Instaluj wyłącznie plik, który
+samodzielnie zbudowałeś z tego projektu.
+
+JEŚLI COŚ NIE ZADZIAŁA
+----------------------
+- Czerwony znak X w Actions oznacza błąd budowania. Otwórz zadanie i
+  skopiuj końcową część logu błędu.
+- Jeśli nie widzisz przycisku Run workflow, sprawdź, czy plik
+  .github/workflows/build-apk.yml został przesłany z zachowaniem folderów.
+- Jeśli APK nie chce się zainstalować, sprawdź, czy pobrałeś plik
+  app-debug.apk, a nie ZIP z artefaktem.
+
+CO OZNACZA TA WERSJA
+--------------------
+Wersja 0.1.0 to demonstracyjny ekran aplikacji. Zawiera ciemny/jasny motyw
+i przykładowy układ kategorii, ale nie jest jeszcze podłączona do źródeł
+wiadomości. Kolejnym etapem będzie dodanie prawdziwego pobierania danych,
+weryfikowanych źródeł, deduplikacji i powiadomień.
+
+BEZPIECZEŃSTWO I KOSZTY
+-----------------------
+GitHub Actions ma limity zależne od rodzaju konta i ustawień repozytorium.
+Nie dodawaj do repozytorium haseł, tokenów ani prywatnych kluczy.
+Repozytorium Public oznacza, że kod będzie widoczny publicznie. Jeśli
+wolisz prywatność, można użyć Private, ale trzeba wtedy sprawdzić dostępne
+limity i ustawienia Actions na koncie.
